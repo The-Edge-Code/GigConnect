@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  ai-service:
+    build: .
+    container_name: proconnect-ai
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    restart: unless-stopped
